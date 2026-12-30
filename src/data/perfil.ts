@@ -2,7 +2,7 @@
 
 export const perfil = {
   nombre: 'Satoshi Goto',
-  titulo: 'Ingeniero Electrónico y Full Stack Developer',
+  titulo: 'Full Stack Developer e Ingeniero Electrónico',
   ciudad: 'Fernando de la Mora, Paraguay',
   email: 'satoshigotofpuna@gmail.com',
   github: 'https://github.com/satoshiGoto',
