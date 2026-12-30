@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import { proyectos, type Proyecto } from '../../data/proyectos';
+
+export function getStaticPaths() {
+  return proyectos.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, prev: proyectos[i - 1], next: proyectos[i + 1] },
+  }));
+}
+
+interface Props { p: Proyecto; prev?: Proyecto; next?: Proyecto }
+const { p, prev, next } = Astro.props;
+---
+
+<Base title={`${p.nombre} | Satoshi Goto`} description={p.resumen}>
+  <article class="wrap sheet">
+    <a class="back" href="/#proyectos">Volver a proyectos</a>
+    <h1>{p.nombre}</h1>
+    <p class="lead">{p.resumen}</p>
+
+    <dl class="meta">
+      <div><dt>Dónde</dt><dd>{p.donde}</dd></div>
+      <div><dt>Año</dt><dd>{p.anio}</dd></div>
+      <div><dt>Mi rol</dt><dd>{p.rol}</dd></div>
+      {p.estado && <div><dt>Estado</dt><dd>{p.estado}</dd></div>}
+      <div class="wide"><dt>Tecnologías</dt><dd>{p.tecnologias.join(', ')}</dd></div>
+    </dl>
+
+    <section>
+      <h2>El problema</h2>
+      <p>{p.problema}</p>
+    </section>
+
+    <section>
+      <h2>La solución</h2>
+      <ul>{p.solucion.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    {p.flujo && (
+      <section>
+        <h2>Cómo fluyen los datos</h2>
+        <ol class="flow">
+          {p.flujo.map((paso) => <li>{paso}</li>)}
+        </ol>
+      </section>
+    )}
+
+    {p.extra && (
+      <section>
+        <h2>{p.extra.titulo}</h2>
+        <dl class="extra">
+          {p.extra.items.map((it) => (
+            <div><dt>{it.nombre}</dt><dd>{it.detalle}</dd></div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    <nav class="pager" aria-label="Otros proyectos">
+      {prev ? <a href={`/proyectos/${prev.slug}`}><span class="muted">Anterior</span>{prev.nombre}</a> : <span />}
+      {next && <a class="next" href={`/proyectos/${next.slug}`}><span class="muted">Siguiente</span>{next.nombre}</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .sheet { padding-block: clamp(2rem, 6vw, 4rem); max-width: 52rem; }
+  .back { display: inline-block; margin-bottom: 2rem; font-size: 0.95rem; }
+  .lead { font-size: 1.2rem; margin-top: 1rem; color: #2f363d; }
+
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); margin: 2rem 0 1rem; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .meta div { padding: 0.9rem 1rem 0.9rem 0; }
+  .meta .wide { grid-column: 1 / -1; border-top: 1px solid var(--rule); }
+  .meta dt { font-size: 0.85rem; color: var(--muted); }
+  .meta dd { margin: 0.15rem 0 0; font-weight: 550; }
+
+  section { margin-top: 2.75rem; }
+  section h2 { font-size: 1.45rem; margin-bottom: 1rem; }
+  section ul { padding-left: 1.1rem; margin: 0; }
+  section ul li { margin-bottom: 0.5rem; max-width: 66ch; }
+
+  /* Diagrama de bloques: cada paso es un bloque unido por una pista. */
+  .flow { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .flow li {
+    position: relative;
+    min-width: 15rem;
+    padding: 0.75rem 1.1rem;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: #fff;
+    font-weight: 550;
+  }
+  .flow li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    bottom: calc(-1.25rem - 2px);
+    height: 1.25rem;
+    border-left: 2px solid var(--mask);
+  }
+  .flow li:last-child { background: var(--mask); border-color: var(--mask); color: #fff; }
+
+  .extra { margin: 0; border-top: 2px solid var(--ink); }
+  .extra div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem; padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
+  .extra dt { font-weight: 650; }
+  .extra dd { margin: 0; }
+
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .pager a { display: flex; flex-direction: column; text-decoration: none; font-weight: 600; max-width: 48%; }
+  .pager a:hover { text-decoration: underline; }
+  .pager .next { text-align: right; margin-left: auto; }
+  .pager .muted { font-weight: 400; font-size: 0.85rem; }
+
+  @media (max-width: 640px) {
+    .extra div { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>

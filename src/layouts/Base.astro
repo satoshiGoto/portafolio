@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import { perfil } from '../data/perfil';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${perfil.nombre} | ${perfil.titulo}`,
+  description = 'Ingeniero electrónico y full stack developer en Paraguay. Sistemas a medida, integraciones entre hardware y software, y desarrollo con IA.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/foto.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="/">{perfil.nombre}</a>
+        <nav aria-label="Principal">
+          <a href="/#proyectos">Proyectos</a>
+          <a href="/#trayectoria">Trayectoria</a>
+          <a href="/#contacto">Contacto</a>
+          <a class="cv" href={perfil.cv} download>Descargar CV</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap foot-inner">
+        <span>{perfil.nombre}, {perfil.ciudad}</span>
+        <span>
+          <a href={perfil.github}>GitHub</a>
+          <a href={perfil.linkedin}>LinkedIn</a>
+          <a href={`mailto:${perfil.email}`}>Email</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.5rem 1rem; z-index: 10; }
+  .skip:focus { left: 1rem; }
+
+  .top { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 5; }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
+  .brand { font-weight: 700; font-stretch: var(--wide); text-decoration: none; font-size: 1.05rem; }
+  nav { display: flex; gap: clamp(0.75rem, 2.5vw, 1.75rem); flex-wrap: wrap; font-size: 0.95rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  nav .cv { color: var(--mask); font-weight: 600; }
+
+  .foot { border-top: 1px solid var(--rule); padding-block: 2rem; font-size: 0.9rem; color: var(--muted); }
+  .foot-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .foot-inner span:last-child { display: flex; gap: 1.25rem; }
+
+  @media (max-width: 560px) {
+    .top { position: static; }
+    .top-inner { padding-block: 0.75rem; }
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+// Diagrama de pines: el perfil dibujado como un circuito integrado.
+// Hardware entra por la izquierda, software sale por la derecha.
+import { pinesHardware, pinesSoftware } from '../data/perfil';
+
+const n = Math.max(pinesHardware.length, pinesSoftware.length);
+const top = 70;
+const step = 52;
+const height = top * 2 + step * (n - 1);
+const bodyX = 230, bodyW = 180;
+const total = n * 2;
+---
+
+<figure class="chip">
+  <svg viewBox={`-50 0 740 ${height}`} role="img" aria-labelledby="chip-title chip-desc">
+    <title id="chip-title">Mi perfil como un chip</title>
+    <desc id="chip-desc">
+      Pines de hardware: {pinesHardware.join(', ')}. Pines de software: {pinesSoftware.join(', ')}.
+    </desc>
+
+    {pinesHardware.map((label, i) => {
+      const y = top + i * step;
+      return (
+        <g class="pin" style={`--i:${i}`}>
+          <line x1="150" y1={y} x2={bodyX} y2={y} />
+          <rect x="138" y={y - 6} width="14" height="12" rx="2" />
+          <text x="126" y={y} text-anchor="end" dominant-baseline="middle">{label}</text>
+          <text class="num" x={bodyX + 12} y={y} dominant-baseline="middle">{i + 1}</text>
+        </g>
+      );
+    })}
+
+    {pinesSoftware.map((label, i) => {
+      const y = top + i * step;
+      return (
+        <g class="pin" style={`--i:${i + n}`}>
+          <line x1={bodyX + bodyW} y1={y} x2="490" y2={y} />
+          <rect x="488" y={y - 6} width="14" height="12" rx="2" />
+          <text x="514" y={y} dominant-baseline="middle">{label}</text>
+          <text class="num" x={bodyX + bodyW - 12} y={y} text-anchor="end" dominant-baseline="middle">{total - i}</text>
+        </g>
+      );
+    })}
+
+    <rect class="body" x={bodyX} y="24" width={bodyW} height={height - 48} rx="6" />
+    <path class="notch" d={`M ${bodyX + bodyW / 2 - 16} 24 a 16 16 0 0 0 32 0`} />
+    <text class="part" x={bodyX + bodyW / 2} y={height / 2 - 10} text-anchor="middle">SG-01</text>
+    <text class="part-sub" x={bodyX + bodyW / 2} y={height / 2 + 18} text-anchor="middle">hardware + software</text>
+  </svg>
+</figure>
+
+<style>
+  .chip { margin: 0; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  .body { fill: var(--ink); }
+  .notch { fill: var(--paper); }
+  .part { fill: #fff; font-stretch: 125%; font-weight: 750; font-size: 34px; letter-spacing: 0.04em; }
+  .part-sub { fill: #aab4ad; font-size: 14px; }
+
+  .pin line { stroke: var(--muted); stroke-width: 2; }
+  .pin rect { fill: var(--paper); stroke: var(--muted); stroke-width: 2; }
+  .pin text { fill: var(--ink); font-size: 17px; font-weight: 500; }
+  .pin .num { fill: #8d978f; font-size: 11px; }
+  @media (max-width: 560px) { .pin text { font-size: 23px; } .pin .num { display: none; } }
+
+  /* Un solo momento de movimiento: al cargar, la señal recorre los pines en orden. */
+  @media (prefers-reduced-motion: no-preference) {
+    .pin line, .pin rect { animation: energize 0.5s ease-out both; animation-delay: calc(0.25s + var(--i) * 0.09s); }
+  }
+  .pin:hover line, .pin:hover rect { stroke: var(--mask); }
+  .pin:hover rect { fill: var(--signal); }
+
+  @keyframes energize {
+    0% { stroke: var(--muted); }
+    40% { stroke: var(--signal); fill: var(--signal); }
+    100% { stroke: var(--muted); }
+  }
+</style>

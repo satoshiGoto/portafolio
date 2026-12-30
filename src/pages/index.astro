@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+import Chip from '../components/Chip.astro';
+import { perfil, experiencia, habilidades, educacion } from '../data/perfil';
+import { proyectos } from '../data/proyectos';
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Conecto el hardware con el software.</h1>
+        <p class="lead">
+          Soy Satoshi Goto, ingeniero electrónico y full stack developer en Paraguay. Diseñé instalaciones de CCTV
+          y control de acceso, y hoy desarrollo sistemas a medida, integraciones y herramientas con IA.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
+          <a class="btn" href={perfil.cv} download>Descargar CV</a>
+        </div>
+      </div>
+      <Chip />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sobre-mi">
+    <div class="wrap about">
+      <img src="/foto.png" alt="Satoshi Goto" width="160" height="160" loading="lazy" />
+      <div>
+        <h2 id="sobre-mi">Sobre mí</h2>
+        <p>
+          Me formé como ingeniero electrónico en la Universidad Nacional de Asunción. Empecé trabajando con
+          sistemas de seguridad: armaba la lista de equipos, el esquema de conexión y el presupuesto de cada
+          instalación, y capacitaba a los clientes.
+        </p>
+        <p>
+          En 2023 pasé de soporte técnico a desarrollo de software en dos meses. Desde entonces construyo sistemas
+          a medida en Python y TypeScript, integro pagos y sistemas externos, y trabajo a diario con agentes de IA
+          para diseñar, construir y revisar cada solución.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyectos" aria-labelledby="proyectos-titulo">
+    <div class="wrap">
+      <h2 id="proyectos-titulo">Proyectos</h2>
+      <ul class="projects">
+        {proyectos.map((p) => (
+          <li>
+            <a href={`/proyectos/${p.slug}`}>
+              <span class="p-name">
+                <h3>{p.nombre}</h3>
+                {p.estado && <span class="tag">{p.estado}</span>}
+              </span>
+              <span class="p-sum">{p.resumen}</span>
+              <span class="p-meta">{p.donde}, {p.anio}</span>
+              <span class="p-tech">{p.tecnologias.join(', ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="trayectoria" aria-labelledby="trayectoria-titulo">
+    <div class="wrap">
+      <h2 id="trayectoria-titulo">Trayectoria</h2>
+      <ol class="timeline">
+        {experiencia.map((e) => (
+          <li>
+            <p class="when">{e.periodo}</p>
+            <div>
+              <h3>{e.empresa}</h3>
+              <p class="role">{e.cargo}</p>
+              {e.contexto && <p class="muted ctx">{e.contexto}</p>}
+              <ul>{e.logros.map((l) => <li>{l}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <h3 class="edu-title">Formación</h3>
+      <ul class="edu">
+        {educacion.map((ed) => (
+          <li><strong>{ed.titulo}</strong>, {ed.lugar} <span class="muted">({ed.anio})</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="habilidades-titulo">
+    <div class="wrap">
+      <h2 id="habilidades-titulo">Habilidades</h2>
+      <dl class="skills">
+        {habilidades.map((h) => (
+          <div><dt>{h.grupo}</dt><dd>{h.items}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section contact" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="wrap">
+      <h2 id="contacto-titulo">¿Hablamos?</h2>
+      <p>Estoy abierto a proyectos donde el software tenga que hablar con dispositivos reales.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={`mailto:${perfil.email}`}>Escribirme un email</a>
+        <a class="btn" href={perfil.linkedin}>LinkedIn</a>
+        <a class="btn" href={perfil.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .lead { font-size: 1.2rem; margin-top: 1.5rem; color: #2f363d; }
+  .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+
+  .about { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  .about img { width: 160px; height: 160px; object-fit: cover; border-radius: 50%; background: #fff; border: 1px solid var(--rule); }
+  .about h2 { margin-bottom: 1.25rem; }
+
+  .projects { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .projects li { border-bottom: 1px solid var(--rule); }
+  .projects a {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+    grid-template-areas: 'name sum meta' 'name tech meta';
+    gap: 0.3rem 2rem;
+    padding: 1.4rem 0.5rem;
+    text-decoration: none;
+  }
+  .projects a:hover { background: #e8ede9; color: inherit; }
+  .projects a:hover h3 { color: var(--mask); text-decoration: underline; text-underline-offset: 0.2em; }
+  .p-name { grid-area: name; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .p-sum { grid-area: sum; }
+  .p-tech { grid-area: tech; color: var(--muted); font-size: 0.92rem; }
+  .p-meta { grid-area: meta; color: var(--muted); font-size: 0.92rem; text-align: right; }
+  .tag { font-size: 0.8rem; font-weight: 600; color: var(--mask); border: 1px solid var(--mask); border-radius: 99px; padding: 0.05rem 0.6rem; }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline > li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; padding-block: 1.5rem; border-top: 1px solid var(--rule); }
+  .timeline > li:first-child { border-top: 2px solid var(--ink); }
+  .when { color: var(--muted); font-size: 0.95rem; margin: 0.15rem 0 0; }
+  .role { margin: 0.2rem 0 0.5rem; font-weight: 500; }
+  .ctx { font-size: 0.95rem; }
+  .timeline ul { margin: 0; padding-left: 1.1rem; }
+  .timeline ul li { margin-bottom: 0.3rem; max-width: 66ch; }
+  .edu-title { margin-top: 2.5rem; margin-bottom: 0.75rem; }
+  .edu { margin: 0; padding-left: 1.1rem; }
+
+  .skills { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; border-top: 2px solid var(--ink); }
+  .skills div { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .skills dt { font-weight: 650; margin-bottom: 0.2rem; }
+  .skills dd { margin: 0; color: #2f363d; }
+
+  .contact { background: var(--ink); color: #fff; border-top: none; }
+  .contact p { color: #c9d1cb; font-size: 1.15rem; margin-top: -0.75rem; }
+  .contact .btn { border-color: #fff; }
+  .contact .btn:hover { background: #fff; color: var(--ink); }
+  .contact .btn-primary { border-color: var(--mask); }
+  .contact .btn-primary:hover { background: var(--mask-dark); color: #fff; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .projects a { grid-template-columns: 1fr; grid-template-areas: 'name' 'sum' 'tech' 'meta'; }
+    .p-meta { text-align: left; }
+    .timeline > li { grid-template-columns: 1fr; gap: 0.25rem; }
+    .skills { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .about { grid-template-columns: 1fr; }
+    .about img { width: 120px; height: 120px; }
+  }
+</style>
