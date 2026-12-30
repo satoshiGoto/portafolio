@@ -95,14 +95,15 @@ export const proyectos: Proyecto[] = [
     slug: 'automatizacion-con-claude-code',
     nombre: 'Automatización del flujo de trabajo con Claude Code',
     resumen: 'Skills propias que llevan un pedido desde el ticket en Jira hasta el pull request.',
-    donde: 'Proyecto propio',
+    donde: 'Cuballama y uso personal',
     anio: '2026',
     rol: 'Autor',
     tecnologias: ['Claude Code', 'Skills', 'Subagentes', 'Jira', 'Git', 'GitHub'],
     problema:
       'Cada pedido nuevo implicaba los mismos pasos manuales: crear el ticket, preparar la rama, probar en testing y abrir el pull request.',
     solucion: [
-      'Creé skills para Claude Code que convierten un pedido (de Slack, una reunión o un mensaje) en un ticket de Jira con el formato del equipo.',
+      'Algunas skills las creé para el equipo de Cuballama y otras las uso en mi día a día.',
+      'Una convierte un pedido (de Slack, una reunión o un mensaje) en un ticket de Jira con el formato del equipo.',
       'La misma automatización crea la rama y un worktree aislado, y deja escrito el plan de implementación.',
       'Al cerrar, otra skill hace el commit, prueba en el entorno de testing, abre el pull request y da seguimiento al code review.',
     ],
@@ -121,7 +122,7 @@ export const proyectos: Proyecto[] = [
     extra: {
       titulo: 'Proyectos',
       items: [
-        { nombre: 'Expendedora de medicamentos', detalle: 'Máquina expendedora automática controlada con un microcontrolador PIC.' },
+        { nombre: 'Expendedora de remedios refrescantes', detalle: 'Máquina expendedora automática de los remedios refrescantes que se mezclan con el tereré, controlada con un microcontrolador PIC.' },
         { nombre: 'Riego automático de hortalizas', detalle: 'Sistema con PIC y tiempos de riego configurables.' },
         { nombre: 'Control de motores trifásicos', detalle: 'Pruebas de encendido y apagado de motores con PLC.' },
         { nombre: 'Máquina CNC', detalle: 'Construida y controlada con Arduino.' },
