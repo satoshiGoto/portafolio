@@ -33,7 +33,7 @@ export const proyectos: Proyecto[] = [
       'Un ESP32 con un lector RC522 lee la etiqueta de cada producto y envía su código por WiFi a una API en Node.js y TypeScript.',
       'La API registra la lectura como entrada o salida en PostgreSQL. El stock nunca baja de cero, aunque lleguen dos lecturas al mismo tiempo.',
       'Un panel web recibe cada cambio en tiempo real, sin recargar. Si el lector ve una etiqueta desconocida, el panel ofrece crear el producto ahí mismo.',
-      'La demo trae un simulador, así que se puede probar sin el hardware. Tiene 31 pruebas automáticas.',
+      'La demo trae un simulador, así que se puede probar sin el hardware. Tiene 38 pruebas automáticas.',
     ],
     flujo: ['Etiqueta RFID', 'ESP32 + RC522', 'API en Node.js', 'PostgreSQL', 'Panel en tiempo real'],
     demo: 'https://inventario-rfid-xese.onrender.com',
