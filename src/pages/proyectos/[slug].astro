@@ -19,6 +19,14 @@ const { p, prev, next } = Astro.props;
     <h1>{p.nombre}</h1>
     <p class="lead">{p.resumen}</p>
 
+    {(p.demo || p.repo) && (
+      <div class="links">
+        {p.demo && <a class="btn btn-primary" href={p.demo}>Probar la demo</a>}
+        {p.repo && <a class="btn" href={p.repo}>Ver el código</a>}
+      </div>
+    )}
+    {p.demo && <p class="nota muted">La demo corre en un servidor gratuito: si nadie la usó en los últimos 15 minutos, tarda unos 50 segundos en abrir.</p>}
+
     <dl class="meta">
       <div><dt>Dónde</dt><dd>{p.donde}</dd></div>
       <div><dt>Año</dt><dd>{p.anio}</dd></div>
@@ -101,6 +109,8 @@ const { p, prev, next } = Astro.props;
   }
   .flow li:last-child { background: var(--mask); border-color: var(--mask); color: #fff; }
 
+  .links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .nota { font-size: 0.9rem; margin-top: 0.75rem; }
   .extra { margin: 0; border-top: 2px solid var(--ink); }
   .extra div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem; padding-block: 0.9rem; border-bottom: 1px solid var(--rule); }
   .extra dt { font-weight: 650; }

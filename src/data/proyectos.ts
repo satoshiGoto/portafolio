@@ -14,9 +14,31 @@ export interface Proyecto {
   solucion: string[];
   flujo?: string[];
   extra?: { titulo: string; items: { nombre: string; detalle: string }[] };
+  demo?: string;
+  repo?: string;
 }
 
 export const proyectos: Proyecto[] = [
+  {
+    slug: 'inventario-rfid',
+    nombre: 'Inventario RFID con ESP32',
+    resumen: 'Un lector RFID conectado a un ESP32 registra entradas y salidas, y el stock se actualiza al instante en un panel web.',
+    donde: 'Proyecto propio',
+    anio: '2026',
+    rol: 'Autor',
+    tecnologias: ['ESP32', 'RC522', 'TypeScript', 'Node.js', 'Fastify', 'PostgreSQL', 'Server-Sent Events'],
+    problema:
+      'Contar inventario a mano es lento y se desactualiza enseguida. Con RFID, cada producto que pasa por el lector puede registrarse solo, pero hace falta un sistema que reciba esas lecturas y muestre el stock real en el momento.',
+    solucion: [
+      'Un ESP32 con un lector RC522 lee la etiqueta de cada producto y envía su código por WiFi a una API en Node.js y TypeScript.',
+      'La API registra la lectura como entrada o salida en PostgreSQL. El stock nunca baja de cero, aunque lleguen dos lecturas al mismo tiempo.',
+      'Un panel web recibe cada cambio en tiempo real, sin recargar. Si el lector ve una etiqueta desconocida, el panel ofrece crear el producto ahí mismo.',
+      'La demo trae un simulador, así que se puede probar sin el hardware. Tiene 31 pruebas automáticas.',
+    ],
+    flujo: ['Etiqueta RFID', 'ESP32 + RC522', 'API en Node.js', 'PostgreSQL', 'Panel en tiempo real'],
+    demo: 'https://inventario-rfid-xese.onrender.com',
+    repo: 'https://github.com/satoshiGoto/inventario-rfid',
+  },
   {
     slug: 'bot-periodistico',
     nombre: 'Bot periodístico con IA',
